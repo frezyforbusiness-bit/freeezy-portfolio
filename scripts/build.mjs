@@ -46,7 +46,10 @@ ${css}</style>
 <main>
   <section>
     <div class="head">
-      <h1>my playlist</h1>
+      <div>
+        <h1>my playlist</h1>
+        <p>${esc(site.credits)}</p>
+      </div>
       <a href="https://open.spotify.com/playlist/${esc(site.playlist)}" ${ext}>Ascolta su Spotify</a>
     </div>
     <ul class="covers">${covers}
