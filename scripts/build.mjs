@@ -50,8 +50,8 @@ ${css}</style>
         <h1>my playlist</h1>
         <p>${esc(site.credits)}</p>
       </div>
-      <a href="https://open.spotify.com/playlist/${esc(site.playlist)}" ${ext}>Ascolta su Spotify</a>
     </div>
+    <iframe src="https://open.spotify.com/embed/playlist/${esc(site.playlist)}?theme=0" title="Playlist di ${esc(site.name)} su Spotify" height="152" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
     <ul class="covers">${covers}
     </ul>
   </section>

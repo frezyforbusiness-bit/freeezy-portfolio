@@ -12,6 +12,7 @@ nav a,.head a{padding:12px 0;color:#b3abaf}
 section{padding-top:72px}
 h1,h2{margin:0;font-weight:700;font-size:clamp(32px,3.4vw,42px);line-height:1.1;letter-spacing:-.025em}
 p{margin:4px 0 0;color:#b3abaf}
+iframe{display:block;width:100%;margin-top:24px;border:0;border-radius:12px;background:#29262c}
 ul{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:32px 20px}
 .covers{grid-template-columns:repeat(4,minmax(0,1fr))}
 .works{grid-template-columns:repeat(2,minmax(0,1fr))}
