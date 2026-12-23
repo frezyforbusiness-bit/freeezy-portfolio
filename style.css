@@ -20,4 +20,11 @@ img{display:block;width:100%;height:auto;margin-bottom:12px;border-radius:4px;ba
 .works img{aspect-ratio:16/10;object-fit:cover;object-position:top}
 li strong,li span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 li span{color:#b3abaf}
-@media(max-width:760px){section{padding-top:48px}ul{gap:24px 16px}.covers{grid-template-columns:repeat(2,minmax(0,1fr))}.works{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){
+section{padding-top:48px}
+.works{grid-template-columns:minmax(0,1fr)}
+/* galleria: si scorre di lato, il brano dopo spunta dal bordo */
+.covers{--g:clamp(16px,4vw,48px);display:flex;gap:12px;margin-inline:calc(-1*var(--g));padding-inline:var(--g);scroll-padding-inline:var(--g);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.covers::-webkit-scrollbar{display:none}
+.covers li{flex:0 0 min(76vw,340px);scroll-snap-align:start}
+}
