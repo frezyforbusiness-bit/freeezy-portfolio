@@ -8,13 +8,13 @@ const ext = 'target="_blank" rel="noopener"';
 export function render(site, tracks, css) {
   const covers = tracks.map((t, i) => `
       <li><a href="https://open.spotify.com/track/${esc(t.id)}" ${ext}>
-        <img src="${esc(t.cover)}" alt="" width="640" height="640"${i ? ' loading="lazy"' : ' fetchpriority="high"'}>
+        <img src="${esc(t.cover)}" alt="" width="640" height="640"${i > 3 ? ' loading="lazy"' : ''}>
         <strong>${esc(t.title)}</strong><span>${esc(t.artist)}</span>
       </a></li>`).join('');
   const works = site.works.map((w) => `
       <li><a href="${esc(w.url)}" ${ext}>
         <img src="${esc(w.image)}" alt="" width="1280" height="800" loading="lazy">
-        <strong>${esc(w.name)}</strong>
+        <strong>${esc(w.name)}</strong><span>${esc(w.note)}</span>
       </a></li>`).join('');
   const contacts = site.contacts.map((c) =>
     `<a href="${esc(c.url)}"${c.url.startsWith('http') ? ' ' + ext : ''}>${esc(c.label)}</a>`).join('\n    ');
@@ -37,7 +37,12 @@ export function render(site, tracks, css) {
 ${css}</style>
 </head>
 <body>
-<header>${esc(site.name)}</header>
+<header>
+  <strong>${esc(site.name)}</strong>
+  <nav aria-label="Contatti">
+    ${contacts}
+  </nav>
+</header>
 <main>
   <section>
     <div class="head">
@@ -48,14 +53,13 @@ ${css}</style>
     </ul>
   </section>
   <section>
-    <h2>my web developer works</h2>
+    <div class="head">
+      <h2>my web developer works</h2>
+    </div>
     <ul class="works">${works}
     </ul>
   </section>
 </main>
-<footer>
-    ${contacts}
-</footer>
 </body>
 </html>
 `;
