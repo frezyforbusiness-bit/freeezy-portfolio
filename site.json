@@ -1,7 +1,7 @@
 {
   "name": "freeezy",
   "url": "https://freeezy.it/",
-  "description": "freeezy, producer e web developer.",
+  "description": "freeezy, music producer and web developer.",
   "playlist": "0ecjEmfuumGdmIkUcK4nRy",
   "credits": "prod / mix / master",
   "works": [
@@ -9,13 +9,13 @@
       "name": "Vela Trade",
       "url": "https://velatrade.com.br/",
       "image": "works/velatrade.jpg",
-      "note": "Sito web"
+      "note": "Website"
     },
     {
       "name": "Producer Tools",
       "url": "https://producertools20.up.railway.app/",
       "image": "works/producertools.jpg",
-      "note": "Convertitore e strumenti audio"
+      "note": "Audio converter and tools"
     }
   ],
   "contacts": [

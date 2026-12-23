@@ -14,7 +14,7 @@ export function render(site, css) {
   const contacts = site.contacts.map((c) =>
     `<a href="${esc(c.url)}"${c.url.startsWith('http') ? ' ' + ext : ''}>${esc(c.label)}</a>`).join('\n    ');
   return `<!doctype html>
-<html lang="it">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -33,7 +33,7 @@ ${css}</style>
 <body>
 <header>
   <strong>${esc(site.name)}</strong>
-  <nav aria-label="Contatti">
+  <nav aria-label="Contact">
     ${contacts}
   </nav>
 </header>
@@ -45,7 +45,7 @@ ${css}</style>
         <p>${esc(site.credits)}</p>
       </div>
     </div>
-    <iframe src="https://open.spotify.com/embed/playlist/${esc(site.playlist)}?theme=0" title="Playlist di ${esc(site.name)} su Spotify" height="560" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+    <iframe src="https://open.spotify.com/embed/playlist/${esc(site.playlist)}?theme=0" title="${esc(site.name)} playlist on Spotify" height="560" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
   </section>
   <section>
     <div class="head">
