@@ -1,0 +1,15 @@
+{
+  "name": "freeezy",
+  "url": "https://new.freeezy.it/",
+  "description": "freeezy, producer e web developer.",
+  "playlist": "0ecjEmfuumGdmIkUcK4nRy",
+  "tracks": 5,
+  "works": [
+    { "name": "Vela Trade", "url": "https://velatrade.com.br/", "image": "works/velatrade.jpg" },
+    { "name": "Producer Tools", "url": "https://producertools20.up.railway.app/", "image": "works/producertools.jpg" }
+  ],
+  "contacts": [
+    { "label": "instagram", "url": "https://www.instagram.com/aka_freeezy/" },
+    { "label": "frezyforbusiness@gmail.com", "url": "mailto:frezyforbusiness@gmail.com" }
+  ]
+}
