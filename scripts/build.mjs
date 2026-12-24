@@ -3,7 +3,6 @@ import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
-const line = '<svg viewBox="0 0 1200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9C180 3 330 10 520 6S900 4 1198 8" vector-effect="non-scaling-stroke"/></svg>';
 const ext = 'target="_blank" rel="noopener"';
 
 export function render(site, css) {
@@ -39,16 +38,29 @@ ${css}</style>
   <h1>${esc(site.name)}</h1>
 </header>
 <main>
-  <section>
-    <h2>my playlist${line}</h2>
+  <input type="radio" name="side" id="side-music" checked>
+  <input type="radio" name="side" id="side-code">
+  <div class="tabs">
+    <label for="side-music">music</label>
+    <label for="side-code">code</label>
+  </div>
+  <section class="music">
+    <h2>my playlist</h2>
     <iframe src="https://open.spotify.com/embed/playlist/${esc(site.playlist)}?theme=0" title="${esc(site.name)} playlist on Spotify" height="560" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
   </section>
-  <section>
-    <h2>my web developer works${line}</h2>
+  <section class="code">
+    <h2>my web developer works</h2>
     <ul class="works">${works}
     </ul>
   </section>
 </main>
+<script>
+// freeezy.it/#code apre direttamente i lavori
+const open_ = () => { document.getElementById(location.hash === '#code' ? 'side-code' : 'side-music').checked = true; };
+addEventListener('hashchange', open_);
+open_();
+for (const r of document.getElementsByName('side')) r.addEventListener('change', () => history.replaceState(null, '', r.id === 'side-code' ? '#code' : location.pathname + location.search));
+</script>
 </body>
 </html>
 `;

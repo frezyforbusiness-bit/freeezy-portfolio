@@ -10,7 +10,8 @@ test('la pagina contiene widget, lavori e contatti', () => {
   assert.ok(html.includes(`https://open.spotify.com/embed/playlist/${site.playlist}?theme=0`));
   for (const x of [...site.works, ...site.contacts]) assert.ok(html.includes(`href="${x.url}"`));
   assert.ok(!html.includes('undefined'));
+  for (const side of ['music', 'code']) assert.ok(html.includes(`id="side-${side}"`) && html.includes(`for="side-${side}"`));
 });
 test('i testi non diventano HTML', () => {
-  assert.ok(!render({ ...site, name: '<script>' }, '').includes('<script>'));
+  assert.ok(!render({ ...site, name: '<evil>' }, '').includes('<evil>'));
 });
