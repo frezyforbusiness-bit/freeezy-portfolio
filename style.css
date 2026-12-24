@@ -10,7 +10,9 @@ nav a{padding:11px 0}
 h1,h2{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
 main{padding-top:36px}
 input[name=side]{position:absolute;opacity:0;pointer-events:none}
-.tabs{display:flex;justify-content:center;gap:clamp(32px,7vw,80px);margin-bottom:40px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(32px,7vw,80px);margin-bottom:40px}
+.tabs label:first-child{justify-self:end}
+.tabs label+label{justify-self:start}
 .tabs label{cursor:pointer;color:#808080;font-size:clamp(52px,9vw,108px);line-height:1.1;position:relative;padding-bottom:10px}
 .tabs label:after{content:"";position:absolute;inset:auto 0 0;height:3px;background:var(--text);transform:scaleX(0)}
 #side-music:checked~.tabs [for=side-music],#side-code:checked~.tabs [for=side-code]{color:var(--text);animation:pop .5s cubic-bezier(.3,1.6,.4,1)}
@@ -20,42 +22,40 @@ input[name=side]{position:absolute;opacity:0;pointer-events:none}
 /* entrate: ripartono a ogni cambio di lato, perché il lato nascosto è display:none */
 nav{animation:down .6s cubic-bezier(.2,.8,.2,1) backwards}
 .tabs{animation:up .6s cubic-bezier(.2,.8,.2,1) backwards}
-.music{animation:from-left .55s cubic-bezier(.2,.8,.2,1) backwards}
-.works li{animation:from-right .6s cubic-bezier(.2,.8,.2,1) backwards}
+.music{animation:up .6s cubic-bezier(.2,.8,.2,1) backwards}
+.works li{animation:up .6s cubic-bezier(.2,.8,.2,1) backwards}
 .works li:nth-child(2){animation-delay:.11s}
 .works li:nth-child(3){animation-delay:.22s}
 .works li:nth-child(n+4){animation-delay:.33s}
 @keyframes down{from{opacity:0;transform:translateY(-14px)}}
 @keyframes up{from{opacity:0;transform:translateY(36px)}}
-@keyframes from-left{from{opacity:0;transform:translateX(-48px) scale(.98)}}
-@keyframes from-right{from{opacity:0;transform:translateX(56px) scale(.96)}}
 @keyframes pop{45%{transform:scale(1.09)}}
 /* giro pagina */
-.pages{view-transition-name:page;background:#101010;min-height:560px}
+.pages{view-transition-name:page;background:#101010;height:560px}
+.pages section,.pages iframe{height:100%}
 .turns .music,.turns .works li{animation:none}
 ::view-transition-group(page){perspective:2200px;animation-duration:.9s}
 ::view-transition-image-pair(page){isolation:auto;transform-style:preserve-3d}
 ::view-transition-old(page),::view-transition-new(page){animation:none;mix-blend-mode:normal;height:auto;transform-origin:left center;backface-visibility:hidden}
 /* avanti: la pagina davanti si solleva e scopre quella sotto */
-[data-turn=next]::view-transition-old(page){z-index:2;animation:turn-away .9s cubic-bezier(.45,.05,.35,1) both}
-[data-turn=next]::view-transition-new(page){z-index:1;animation:uncover .9s ease both}
+[data-turn=next]::view-transition-old(page){z-index:2;animation:turn-away .9s cubic-bezier(.45,0,.55,1) both}
+[data-turn=next]::view-transition-new(page){z-index:1;animation:uncover .9s ease-in-out both}
 /* indietro: la pagina torna giù sopra quella attuale */
-[data-turn=back]::view-transition-new(page){z-index:2;animation:turn-back .9s cubic-bezier(.45,.05,.35,1) both}
-[data-turn=back]::view-transition-old(page){z-index:1;animation:uncover .9s ease reverse both}
+[data-turn=back]::view-transition-new(page){z-index:2;animation:turn-away .9s cubic-bezier(.45,0,.55,1) reverse both}
+[data-turn=back]::view-transition-old(page){z-index:1;animation:uncover .9s ease-in-out reverse both}
 @keyframes turn-away{45%{filter:brightness(1.7);box-shadow:30px 0 60px #000c}to{transform:rotateY(-105deg);filter:brightness(.6);box-shadow:30px 0 60px #000c}}
-@keyframes turn-back{from{transform:rotateY(-105deg);filter:brightness(.6);box-shadow:30px 0 60px #000c}55%{filter:brightness(1.7);box-shadow:30px 0 60px #000c}}
 @keyframes uncover{from{filter:brightness(.25)}}
 iframe{display:block;width:100%;border:0;border-radius:12px;background:#1a1a1a}
-.works{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 24px}
-.works a{display:block}
-.shot{display:block;position:relative;overflow:hidden;background:#111}
-.shot:after{content:"";position:absolute;inset:9px;border:1.5px solid var(--accent);opacity:0;transform:scale(1.03)}
+.works{list-style:none;margin:0;padding:0;height:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:24px}
+.works li{min-height:0}
+.works a{display:flex;flex-direction:column;height:100%;overflow:hidden;border-radius:12px;background:#1a1a1a}
+.shot{display:block;overflow:hidden;min-height:0;background:#111}
 .shot img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top}
-.works strong{display:block;margin-top:14px;font-weight:400;font-size:29px;line-height:1.3}
-.works a>span:last-child{color:var(--soft)}
+.works strong{display:block;margin:auto 24px 0;font-weight:400;font-size:29px;line-height:1.3}
+.works a>span:last-child{margin:0 24px auto;color:var(--soft)}
 
 /* animazioni */
-a,.shot:after,.shot img,.works strong,.tabs label{transition:.35s cubic-bezier(.2,.8,.2,1);transition-property:color,opacity,transform,filter}
+a,.shot img,.works strong,.tabs label{transition:.35s cubic-bezier(.2,.8,.2,1);transition-property:color,opacity,transform,filter}
 .tabs label:after{transition:transform .4s cubic-bezier(.2,.8,.2,1)}
 nav a{background:linear-gradient(currentColor,currentColor) 0 calc(100% - 7px)/0 2px no-repeat;transition-property:color,background-size}
 .tabs label:active{transform:scale(.95)}
@@ -67,16 +67,18 @@ nav a{background:linear-gradient(currentColor,currentColor) 0 calc(100% - 7px)/0
 @media(hover:hover){
 nav a:hover,.works a:hover strong{color:var(--accent)}
 nav a:hover{background-size:100% 2px}
-.works a:hover strong{transform:translateX(8px)}
 .works a:hover img{transform:scale(1.05)}
 .tabs label:hover:after{transform:scaleX(.35)}
 #side-music:checked~.tabs [for=side-music]:hover:after,#side-code:checked~.tabs [for=side-code]:hover:after{transform:scaleX(1)}
 .tabs label:hover{color:var(--text);transform:translateY(-6px)}
-.works a:hover .shot:after{opacity:1;transform:none}
 }
 @media(max-width:700px){
 main{padding-top:24px}
 .tabs{margin-bottom:28px}
-.works{grid-template-columns:minmax(0,1fr)}
+.works{grid-template-columns:minmax(0,1fr);gap:12px}
+.shot{flex:1}
+.shot img{height:100%;aspect-ratio:auto;object-position:left top}
+.works strong{margin:6px 14px 0;font-size:21px}
+.works a>span:last-child{margin:0 14px 8px;font-size:15px}
 }
 @media(prefers-reduced-motion:reduce){*,*:after{transition:none!important;animation:none!important}}
