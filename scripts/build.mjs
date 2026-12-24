@@ -44,6 +44,7 @@ ${css}</style>
     <label for="side-music">music</label>
     <label for="side-code">code</label>
   </div>
+  <div class="pages">
   <section class="music">
     <h2>my playlist</h2>
     <iframe src="https://open.spotify.com/embed/playlist/${esc(site.playlist)}?theme=0" title="${esc(site.name)} playlist on Spotify" height="560" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
@@ -53,13 +54,27 @@ ${css}</style>
     <ul class="works">${works}
     </ul>
   </section>
+  </div>
 </main>
 <script>
 // freeezy.it/#code apre direttamente i lavori
 const open_ = () => { document.getElementById(location.hash === '#code' ? 'side-code' : 'side-music').checked = true; };
 addEventListener('hashchange', open_);
 open_();
-for (const r of document.getElementsByName('side')) r.addEventListener('change', () => history.replaceState(null, '', r.id === 'side-code' ? '#code' : location.pathname + location.search));
+const remember = (r) => history.replaceState(null, '', r.id === 'side-code' ? '#code' : location.pathname + location.search);
+for (const r of document.getElementsByName('side')) r.addEventListener('change', () => remember(r));
+// giro pagina, dove il browser lo sa fare; altrove restano le entrate di lato
+if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  for (const label of document.querySelectorAll('.tabs label')) label.addEventListener('click', (e) => {
+    const r = document.getElementById(label.htmlFor);
+    e.preventDefault();
+    if (r.checked) return;
+    const root = document.documentElement;
+    root.classList.add('turns');
+    root.dataset.turn = r.id === 'side-code' ? 'next' : 'back';
+    document.startViewTransition(() => { r.checked = true; remember(r); });
+  });
+}
 </script>
 </body>
 </html>

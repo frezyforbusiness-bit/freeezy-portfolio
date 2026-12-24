@@ -16,7 +16,7 @@ input[name=side]{position:absolute;opacity:0;pointer-events:none}
 #side-music:checked~.tabs [for=side-music],#side-code:checked~.tabs [for=side-code]{color:var(--text);animation:pop .5s cubic-bezier(.3,1.6,.4,1)}
 #side-music:checked~.tabs [for=side-music]:after,#side-code:checked~.tabs [for=side-code]:after{transform:scaleX(1)}
 #side-music:focus-visible~.tabs [for=side-music],#side-code:focus-visible~.tabs [for=side-code]{outline:2px solid var(--accent);outline-offset:6px}
-#side-code:checked~.music,#side-music:checked~.code{display:none}
+#side-code:checked~.pages .music,#side-music:checked~.pages .code{display:none}
 /* entrate: ripartono a ogni cambio di lato, perché il lato nascosto è display:none */
 nav{animation:down .6s cubic-bezier(.2,.8,.2,1) backwards}
 .tabs{animation:up .6s cubic-bezier(.2,.8,.2,1) backwards}
@@ -30,6 +30,21 @@ nav{animation:down .6s cubic-bezier(.2,.8,.2,1) backwards}
 @keyframes from-left{from{opacity:0;transform:translateX(-48px) scale(.98)}}
 @keyframes from-right{from{opacity:0;transform:translateX(56px) scale(.96)}}
 @keyframes pop{45%{transform:scale(1.09)}}
+/* giro pagina */
+.pages{view-transition-name:page;background:#101010;min-height:560px}
+.turns .music,.turns .works li{animation:none}
+::view-transition-group(page){perspective:2200px;animation-duration:.9s}
+::view-transition-image-pair(page){isolation:auto;transform-style:preserve-3d}
+::view-transition-old(page),::view-transition-new(page){animation:none;mix-blend-mode:normal;height:auto;transform-origin:left center;backface-visibility:hidden}
+/* avanti: la pagina davanti si solleva e scopre quella sotto */
+[data-turn=next]::view-transition-old(page){z-index:2;animation:turn-away .9s cubic-bezier(.45,.05,.35,1) both}
+[data-turn=next]::view-transition-new(page){z-index:1;animation:uncover .9s ease both}
+/* indietro: la pagina torna giù sopra quella attuale */
+[data-turn=back]::view-transition-new(page){z-index:2;animation:turn-back .9s cubic-bezier(.45,.05,.35,1) both}
+[data-turn=back]::view-transition-old(page){z-index:1;animation:uncover .9s ease reverse both}
+@keyframes turn-away{45%{filter:brightness(1.7);box-shadow:30px 0 60px #000c}to{transform:rotateY(-105deg);filter:brightness(.6);box-shadow:30px 0 60px #000c}}
+@keyframes turn-back{from{transform:rotateY(-105deg);filter:brightness(.6);box-shadow:30px 0 60px #000c}55%{filter:brightness(1.7);box-shadow:30px 0 60px #000c}}
+@keyframes uncover{from{filter:brightness(.25)}}
 iframe{display:block;width:100%;border:0;border-radius:12px;background:#1a1a1a}
 .works{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 24px}
 .works a{display:block}
