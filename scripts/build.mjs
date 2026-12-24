@@ -22,7 +22,7 @@ export function render(site, css) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(site.name)}</title>
 <meta name="description" content="${esc(site.description)}">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#101010">
 <meta property="og:title" content="${esc(site.name)}">
 <meta property="og:description" content="${esc(site.description)}">
 <meta property="og:url" content="${esc(site.url)}">
