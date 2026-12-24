@@ -14,7 +14,6 @@ export function render(site, css) {
       </a></li>`).join('');
   const contacts = site.contacts.map((c) =>
     `<a href="${esc(c.url)}"${c.url.startsWith('http') ? ' ' + ext : ''}>${esc(c.label)}</a>`).join('\n    ');
-  const credits = site.credits.split('/').map((c) => `<span>${esc(c.trim())}</span>`).join(' ');
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -38,7 +37,6 @@ ${css}</style>
     ${contacts}
   </nav>
   <h1>${esc(site.name)}</h1>
-  <p class="credits">${credits}</p>
 </header>
 <main>
   <section>
